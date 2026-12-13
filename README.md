@@ -77,7 +77,7 @@ La primera ejecución puede pedir autenticación y la selección de una cuenta o
 Crear un repositorio público desde esta carpeta con GitHub CLI:
 
 ```bash
-gh repo create StinsonSamuel02/Ubuzalwane-CV-Builder --public --source . --remote origin --push
+gh repo create StinsonSamuel02/CV-Builder --public --source . --remote origin --push
 ```
 
 El repositorio debe contener el código fuente; no se deben subir `node_modules`, `dist`, `.vercel` ni archivos de entorno, que están excluidos por `.gitignore`.
