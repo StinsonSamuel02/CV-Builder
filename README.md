@@ -1,4 +1,4 @@
-# Ubuzalwane CV Builder
+# CV Builder
 
 Generador de currículums basado en `cv-builder-1.html`, reconstruido como una aplicación React con Vite y Bun. El espacio de trabajo combina un editor con una hoja de CV en directo para que los cambios se vean mientras se escriben.
 

@@ -22,7 +22,7 @@ export default function App() {
   const download = () => window.print()
 
   return <div className="min-h-screen px-4 pb-12 text-[var(--ink)]">
-    <header className="topbar"><div className="brand"><div className="brand-mark">U</div><div><h1>Ubuzalwane CV Builder</h1><p>A clear CV, built one step at a time.</p></div></div><div className="top-actions"><button className="button button-secondary" onClick={loadExample}>Load example</button><button className="button button-primary" onClick={download}>Download / Print CV</button></div></header>
+    <header className="topbar"><div className="brand"><div className="brand-mark">CV</div><div><h1>CV Builder</h1><p>A clear CV, built one step at a time.</p></div></div><div className="top-actions"><button className="button button-secondary" onClick={loadExample}>Load example</button><button className="button button-primary" onClick={download}>Download / Print CV</button></div></header>
     <div className="example-banner"><div><strong>Start with a strong example</strong><p>Explore a complete sample CV, then make every detail your own.</p></div><button className="button button-secondary" onClick={loadExample}>Use the example</button></div>
     {notice && <p className="notice" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Dismiss">×</button></p>}
     <main className="workspace">
@@ -30,6 +30,6 @@ export default function App() {
       <section className={`preview-column ${view === 'edit' ? 'mobile-hidden' : ''}`}><DesignControls template={template} setTemplate={setTemplate} accent={accent} setAccent={setAccent} /><div className="panel preview-panel"><div className="preview-toolbar"><h2>{cv.name || 'Your CV'}</h2><button className="button button-primary" onClick={download}>Print / Save as PDF</button></div><div className="paper-stage"><ResumePreview cv={cv} template={template} accent={accent} /></div></div></section>
     </main>
     <nav className="mobile-tabs" aria-label="Workspace view"><button className={view === 'edit' ? 'active' : ''} onClick={() => setView('edit')}>Edit CV</button><button className={view === 'preview' ? 'active' : ''} onClick={() => setView('preview')}>Preview</button></nav>
-    <footer className="app-footer"><span>Ubuzalwane CV Builder</span><span>Your information stays in this browser.</span></footer>
+    <footer className="app-footer"><span>CV Builder</span><span>Your information stays in this browser.</span></footer>
   </div>
 }
