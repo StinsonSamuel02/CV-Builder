@@ -18,6 +18,24 @@ function Collection({ title, itemLabel, rows, fields, onChange, onAdd, onRemove,
 export default function Editor({ cv, setCv, onReset, language }) {
   const t = messages[language]
   const set = (key, value) => setCv((current) => ({ ...current, [key]: value }))
+  const uploadPhoto = (file) => {
+    if (!file) return
+    if (!file.type.startsWith('image/')) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      const image = new Image()
+      image.onload = () => {
+        const scale = Math.min(1, 640 / Math.max(image.width, image.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(image.width * scale)
+        canvas.height = Math.round(image.height * scale)
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
+        set('photo', canvas.toDataURL('image/jpeg', 0.82))
+      }
+      image.src = reader.result
+    }
+    reader.readAsDataURL(file)
+  }
   const updateCollection = (kind, index, key, value) => set(kind, cv[kind].map((row, i) => i === index ? { ...row, [key]: value } : row))
   const add = (kind, empty) => set(kind, [...cv[kind], empty])
   const remove = (kind, index) => set(kind, cv[kind].filter((_, i) => i !== index))
@@ -30,6 +48,11 @@ export default function Editor({ cv, setCv, onReset, language }) {
         <Field label={t.phone} type="tel" value={cv.phone} onChange={(v) => set('phone', v)} />
         <Field label={t.email} type="email" value={cv.email} onChange={(v) => set('email', v)} />
         <Field label={t.location} value={cv.location} onChange={(v) => set('location', v)} />
+      </div>
+      <div className="photo-upload">
+        <div className={`photo-upload-preview ${cv.photo ? 'has-photo' : ''}`} style={cv.photo ? { backgroundImage: `url(${cv.photo})` } : undefined} aria-hidden="true">{!cv.photo && <span>+</span>}</div>
+        <div className="photo-upload-copy"><strong>{t.photo}</strong><span>{t.photoHint}</span><div className="photo-upload-actions"><label className="button button-secondary photo-select" htmlFor="cv-photo">{cv.photo ? t.changePhoto : t.addPhoto}</label>{cv.photo && <button className="remove-button" type="button" onClick={() => set('photo', '')}>{t.removePhoto}</button>}</div></div>
+        <input className="photo-input" id="cv-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => { uploadPhoto(event.target.files?.[0]); event.target.value = '' }} />
       </div>
       <button className="text-link" onClick={onReset}>{t.clear}</button>
     </section>

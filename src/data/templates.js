@@ -40,7 +40,7 @@ export const sampleCv = {
 export function getSampleCv(language) { return structuredClone(sampleCv[language] || sampleCv.en) }
 
 export const blankCv = {
-  name: '', title: '', phone: '', email: '', location: '', summary: '',
+  name: '', title: '', phone: '', email: '', location: '', summary: '', photo: '',
   experience: [{ role: '', company: '', start: '', end: '', details: '' }],
   education: [{ qual: '', school: '', year: '' }], skills: '', languages: '',
 }

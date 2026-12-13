@@ -14,10 +14,11 @@ export default function ResumePreview({ cv, template, accent, language }) {
   const languages = listItems(cv.languages)
 
   return <article className={`cv-page ${selected.className}`} lang={language} style={{ '--cv-accent': accent || selected.color }}>
-    <header className="cv-header">
-      <div><h1>{cv.name || t.yourName}</h1>{cv.title && <div className="cv-role">{cv.title}</div>}
+    <header className={`cv-header${cv.photo ? ' has-photo' : ''}`}>
+      <div className="cv-header-copy"><h1>{cv.name || t.yourName}</h1>{cv.title && <div className="cv-role">{cv.title}</div>}
         <div className="cv-contact">{[cv.phone, cv.email, cv.location].filter(Boolean).map((item) => <span key={item}>{item}</span>)}</div>
       </div>
+      {cv.photo && <img className="cv-photo" src={cv.photo} alt={t.cvPhotoAlt} />}
     </header>
     {cv.summary && <ResumeSection title={t.cvProfile}><p>{cv.summary}</p></ResumeSection>}
     {experience.length > 0 && <ResumeSection title={t.cvExperience}>{experience.map((item, i) => <div className="cv-entry" key={i}><div className="cv-entry-top"><strong>{item.role}</strong><span>{[item.start, item.end].filter(Boolean).join(' \u2013 ')}</span></div>{item.company && <div className="cv-org">{item.company}</div>}{bulletItems(item.details).length > 0 && <ul>{bulletItems(item.details).map((line, j) => <li key={j}>{line}</li>)}</ul>}</div>)}</ResumeSection>}
