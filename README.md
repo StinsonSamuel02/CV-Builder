@@ -12,6 +12,9 @@ Generador de currículums basado en `cv-builder-1.html`, reconstruido como una a
 - Imprimir o guardar como PDF desde el diálogo de impresión del navegador.
 - Cambiar entre editor y vista previa en pantallas pequeñas.
 - Cargar datos de ejemplo o empezar con un CV vacío.
+- Cambiar la interfaz y los títulos del CV entre español e inglés desde la barra superior. La preferencia se guarda en el navegador; los datos escritos por cada usuario se mantienen sin cambios.
+- Usar un CV de muestra con perfil de diseño de producto, nombre Emily Carter y ubicación en Portland, Estados Unidos.
+- El ejemplo cambia entre una versión en inglés y otra en español al cambiar el idioma.
 - Diseño de hoja con texto seleccionable, secciones legibles y estilos de impresión.
 
 Los datos del CV permanecen en el navegador del usuario. La aplicación no tiene servidor ni transmite información personal.
@@ -29,13 +32,15 @@ Los datos del CV permanecen en el navegador del usuario. La aplicación no tiene
     ├── App.jsx                # Estado de la aplicación y composición
     ├── main.jsx               # Punto de entrada de React
     ├── styles.css             # Tailwind y estilos del espacio de trabajo/CV
+    ├── language.css           # Ajustes responsivos del selector de idioma
     ├── components/
     │   ├── DesignControls.jsx # Diseños y colores
     │   ├── Editor.jsx          # Formularios y colecciones editables
     │   ├── Field.jsx           # Campo de formulario reutilizable
     │   └── ResumePreview.jsx   # Render de la hoja de CV
     └── data/
-        └── templates.js       # Diseños y datos iniciales
+        ├── i18n.js             # Textos en inglés y español
+        └── templates.js       # Diseños y CV de ejemplo localizado
 ```
 
 ## Requisitos

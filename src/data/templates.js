@@ -1,25 +1,43 @@
 export const templates = [
-  { id: 'namib', name: 'Namib', description: 'Plain and simple', color: '#111827', className: 'cv-namib' },
-  { id: 'brandberg', name: 'Brandberg', description: 'Bold header band', color: '#1f4e5a', className: 'cv-brandberg' },
-  { id: 'okavango', name: 'Okavango', description: 'Executive, centred', color: '#2f6b3a', className: 'cv-okavango' },
-  { id: 'erongo', name: 'Erongo', description: 'Graduates & school leavers', color: '#8c2f39', className: 'cv-erongo' },
-  { id: 'classic', name: 'Etosha', description: 'Formal, serif', color: '#222222', className: 'cv-classic' },
+  { id: 'namib', color: '#111827', className: 'cv-namib' },
+  { id: 'brandberg', color: '#1f4e5a', className: 'cv-brandberg' },
+  { id: 'okavango', color: '#2f6b3a', className: 'cv-okavango' },
+  { id: 'erongo', color: '#8c2f39', className: 'cv-erongo' },
+  { id: 'classic', color: '#222222', className: 'cv-classic' },
 ]
 
 export const sampleCv = {
-  name: 'Ndapewa Shikongo', title: 'Accounts Clerk', phone: '+264 81 234 5678', email: 'ndapewa.s@example.com', location: 'Windhoek, Khomas',
-  summary: "Detail-focused accounts clerk with 3 years' experience in creditors, reconciliations and month-end close. Comfortable with Pastel and Excel, and looking to grow into a junior accountant role.",
-  experience: [
-    { role: 'Accounts Clerk', company: 'Kalahari Wholesalers (Pty) Ltd', start: 'Feb 2023', end: 'Present', details: 'Process 300+ supplier invoices per month on Pastel\nPrepare weekly bank and creditor reconciliations\nCut month-end close time by 2 days by cleaning up the supplier master file' },
-    { role: 'Finance Intern', company: 'City of Windhoek', start: 'Jan 2022', end: 'Dec 2022', details: 'Captured municipal account payments and resolved customer queries\nAssisted with the annual stock count' },
-  ],
-  education: [
-    { qual: 'Bachelor of Accounting', school: 'Namibia University of Science and Technology', year: '2021' },
-    { qual: 'NSSCAS', school: 'Windhoek High School', year: '2017' },
-  ],
-  skills: 'Pastel Partner, Microsoft Excel, Bank reconciliations, Creditors, VAT returns, Customer service',
-  languages: 'English, Oshiwambo, Afrikaans',
+  en: {
+    name: 'Emily Carter', title: 'Product Designer', phone: '+1 (503) 555-0148', email: 'emily.carter@example.com', location: 'Portland, Oregon',
+    summary: 'Product designer with 5 years of experience turning customer research into clear, useful digital products. Skilled in prototyping, design systems and close collaboration with engineering teams.',
+    experience: [
+      { role: 'Senior Product Designer', company: 'Northstar Studio', start: 'Mar 2023', end: 'Present', details: 'Redesigned onboarding, increasing successful sign-ups by 24%\nBuilt a shared component library used across three product teams\nPartnered with researchers to run customer interviews and usability studies' },
+      { role: 'Product Designer', company: 'Brightside Software', start: 'Jun 2020', end: 'Feb 2023', details: 'Designed responsive workflows for a SaaS platform serving 40,000 customers\nWorked with product managers and engineers from discovery through launch' },
+    ],
+    education: [
+      { qual: 'BFA, Interaction Design', school: 'Portland State University', year: '2020' },
+      { qual: 'UX Design Certificate', school: 'General Assembly', year: '2019' },
+    ],
+    skills: 'Figma, User research, Prototyping, Design systems, Accessibility, HTML & CSS',
+    languages: 'English, Spanish',
+  },
+  es: {
+    name: 'Emily Carter', title: 'Diseñadora de producto', phone: '+1 (503) 555-0148', email: 'emily.carter@example.com', location: 'Portland, Oregón',
+    summary: 'Diseñadora de producto con 5 años de experiencia transformando la investigación de usuarios en productos digitales claros y útiles. Especializada en prototipado, sistemas de diseño y colaboración con equipos de desarrollo.',
+    experience: [
+      { role: 'Diseñadora sénior de producto', company: 'Northstar Studio', start: 'Mar 2023', end: 'Actualidad', details: 'Rediseñé el proceso de bienvenida y aumenté un 24 % los registros completados\nCreé una biblioteca de componentes compartida por tres equipos de producto\nRealicé entrevistas y pruebas de usabilidad junto al equipo de investigación' },
+      { role: 'Diseñadora de producto', company: 'Brightside Software', start: 'Jun 2020', end: 'Feb 2023', details: 'Diseñé flujos adaptables para una plataforma SaaS con 40.000 clientes\nColaboré con producto y desarrollo desde la investigación hasta el lanzamiento' },
+    ],
+    education: [
+      { qual: 'Grado en Diseño de Interacción', school: 'Portland State University', year: '2020' },
+      { qual: 'Certificado en Diseño UX', school: 'General Assembly', year: '2019' },
+    ],
+    skills: 'Figma, Investigación de usuarios, Prototipado, Sistemas de diseño, Accesibilidad, HTML y CSS',
+    languages: 'Inglés, español',
+  },
 }
+
+export function getSampleCv(language) { return structuredClone(sampleCv[language] || sampleCv.en) }
 
 export const blankCv = {
   name: '', title: '', phone: '', email: '', location: '', summary: '',
