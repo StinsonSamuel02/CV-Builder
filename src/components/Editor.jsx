@@ -36,9 +36,12 @@ export default function Editor({ cv, setCv, onReset, language }) {
     }
     reader.readAsDataURL(file)
   }
-  const updateCollection = (kind, index, key, value) => set(kind, cv[kind].map((row, i) => i === index ? { ...row, [key]: value } : row))
-  const add = (kind, empty) => set(kind, [...cv[kind], empty])
-  const remove = (kind, index) => set(kind, cv[kind].filter((_, i) => i !== index))
+  const updateCollection = (kind, index, key, value) => setCv((current) => ({
+    ...current,
+    [kind]: current[kind].map((row, i) => i === index ? { ...row, [key]: value } : row),
+  }))
+  const add = (kind, empty) => setCv((current) => ({ ...current, [kind]: [...current[kind], empty] }))
+  const remove = (kind, index) => setCv((current) => ({ ...current, [kind]: current[kind].filter((_, i) => i !== index) }))
   return <div className="panel editor-panel">
     <section className="editor-section">
       <div className="section-heading"><div><h2>{t.personal}</h2><span className="completion">{cv.name ? t.complete : t.startHere}</span></div></div>
